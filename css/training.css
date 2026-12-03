@@ -1,0 +1,148 @@
+/* Training pages (hub, 1688, Pinduoduo, Gadget). Mobile-first; tokens from base.css so light/dark both work.
+   Market-specific blocks use [data-market-only] (see market.css). */
+
+/* ── Market block heading ─────────────────────────────────── */
+.mkt-label {
+  display: inline-block; margin-bottom: var(--space-4);
+  padding: 4px var(--space-3); border-radius: var(--radius-pill);
+  background: var(--color-sky-pale); color: var(--color-navy);
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+[data-theme="dark"] .mkt-label { background: var(--color-surface-2); color: var(--text-on-dark-soft); border: 1px solid var(--color-border); }
+
+/* ── Format cards (Nigeria) ───────────────────────────────── */
+.fmt-grid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .fmt-grid--2 { grid-template-columns: 1fr 1fr; } .fmt-grid--3 { grid-template-columns: repeat(3, 1fr); } }
+.fmt-card {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-6); background: var(--bg-card);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs);
+}
+.fmt-card--accent { border-color: var(--color-blue); box-shadow: var(--shadow-sm); }
+.fmt-card__tag { font-size: var(--text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.fmt-card__title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; color: var(--text-primary); }
+.fmt-card__price { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 800; line-height: 1; color: var(--ink-strong); }
+.fmt-card__list { list-style: none; display: grid; gap: var(--space-2); margin: var(--space-1) 0 var(--space-2); }
+.fmt-card__list li { position: relative; padding-left: 26px; font-size: var(--text-base); color: var(--text-body); line-height: var(--leading-snug); }
+.fmt-card__list li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--color-success); }
+.fmt-card__fine { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-base); }
+.fmt-card__actions { margin-top: auto; display: grid; gap: var(--space-2); padding-top: var(--space-2); }
+.fmt-card--tbc .fmt-card__list li::before { content: "•"; color: var(--text-muted); }
+
+.mkt-note {
+  margin-top: var(--space-5); padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border); border-left: 4px solid var(--color-sky); border-radius: var(--radius-md);
+  background: var(--bg-card); font-size: var(--text-sm); color: var(--text-body); line-height: var(--leading-base);
+}
+.mkt-note strong { color: var(--text-primary); }
+
+/* ── International programme ──────────────────────────────── */
+.incl { display: grid; gap: var(--space-5); }
+@media (min-width: 720px) { .incl { grid-template-columns: 3fr 2fr; align-items: start; } }
+.incl__box { padding: var(--space-6); background: var(--bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.incl__box--main { border-color: var(--color-blue); box-shadow: var(--shadow-sm); }
+.incl__box--bonus { background: var(--color-surface-2); border-style: dashed; }
+.incl__kicker { font-size: var(--text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-3); }
+.incl__box--bonus .incl__kicker { color: var(--color-gold); }
+.incl__list { list-style: none; display: grid; gap: var(--space-3); counter-reset: incl; }
+.incl__list li { position: relative; padding-left: 36px; font-size: var(--text-base); color: var(--text-body); line-height: var(--leading-snug); }
+.incl__list li::before {
+  counter-increment: incl; content: counter(incl); position: absolute; left: 0; top: -1px;
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--color-blue); color: var(--color-white); font-size: var(--text-xs); font-weight: 800;
+}
+.incl__box--bonus .incl__list li::before { background: var(--color-gold); }
+.incl__list strong { color: var(--text-primary); }
+.incl__price { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border-soft); font-size: var(--text-base); color: var(--text-body); }
+.incl__price strong { color: var(--text-primary); }
+.fineprint { font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--space-4); line-height: var(--leading-base); }
+
+/* ── Steps ────────────────────────────────────────────────── */
+.how { list-style: none; display: grid; gap: var(--space-3); counter-reset: how; }
+@media (min-width: 720px) { .how--4 { grid-template-columns: repeat(4, 1fr); } .how--3 { grid-template-columns: repeat(3, 1fr); } }
+.how li { counter-increment: how; padding: var(--space-5); background: var(--bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--text-body); line-height: var(--leading-base); }
+.how li::before { content: counter(how); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: var(--space-3); border-radius: 50%; background: var(--color-navy); color: var(--color-white); font-weight: 800; font-size: var(--text-sm); }
+.how li strong { display: block; margin-bottom: 2px; color: var(--text-primary); font-size: var(--text-base); }
+
+/* ── Curriculum / fit lists ───────────────────────────────── */
+.mods { list-style: none; display: grid; gap: var(--space-3); }
+.mods li { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-5); background: var(--bg-card); border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); }
+.mods__n { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--color-navy); color: var(--color-white); font-weight: 800; font-size: var(--text-sm); }
+.mods__t { font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.mods__b { font-size: var(--text-sm); color: var(--text-body); line-height: var(--leading-base); }
+.fit { display: grid; gap: var(--space-4); }
+@media (min-width: 720px) { .fit { grid-template-columns: 1fr 1fr; } }
+.fit__col { padding: var(--space-5); background: var(--bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.fit__col h3 { font-size: var(--text-md); margin-bottom: var(--space-3); color: var(--text-primary); }
+.fit__col ul { list-style: none; display: grid; gap: var(--space-2); font-size: var(--text-sm); color: var(--text-body); }
+.fit__col li { position: relative; padding-left: 22px; }
+.fit__col--yes li::before { content: "✓"; position: absolute; left: 0; color: var(--color-success); font-weight: 800; }
+.fit__col--no li::before { content: "✕"; position: absolute; left: 0; color: var(--color-danger); font-weight: 800; }
+.fit__link { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--text-body); }
+.fit__link a { color: var(--link); font-weight: 700; }
+
+/* ── FAQ (native details: works without JS, keyboard-friendly) ── */
+.tfaq { display: grid; gap: var(--space-3); }
+.tfaq details { background: var(--bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.tfaq summary { cursor: pointer; padding: var(--space-4) var(--space-5); font-weight: 700; color: var(--text-primary); list-style: none; display: flex; justify-content: space-between; gap: var(--space-4); }
+.tfaq summary::-webkit-details-marker { display: none; }
+.tfaq summary::after { content: "+"; flex: none; font-weight: 800; color: var(--text-muted); }
+.tfaq details[open] summary::after { content: "−"; }
+.tfaq summary:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: var(--radius-md); }
+.tfaq__a { padding: 0 var(--space-5) var(--space-5); font-size: var(--text-base); color: var(--text-body); line-height: var(--leading-base); }
+.tfaq__a a { color: var(--link); font-weight: 600; }
+
+/* ── Hub course cards ─────────────────────────────────────── */
+.course-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); background: var(--bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); }
+.course-card__emoji { font-size: 2rem; }
+.course-card__title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; color: var(--text-primary); }
+.course-card__desc { font-size: var(--text-base); color: var(--text-body); line-height: var(--leading-base); }
+.course-card__prices { list-style: none; display: grid; gap: 4px; font-size: var(--text-sm); color: var(--text-muted); }
+.course-card__prices strong { color: var(--text-primary); font-size: var(--text-base); }
+.course-card__actions { margin-top: auto; padding-top: var(--space-3); display: grid; gap: var(--space-2); }
+.pick { display: grid; gap: var(--space-3); }
+@media (min-width: 720px) { .pick--3 { grid-template-columns: repeat(3, 1fr); } .pick--2 { grid-template-columns: repeat(2, 1fr); } }
+.pick__item { padding: var(--space-5); background: var(--bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--text-body); line-height: var(--leading-base); }
+.pick__item strong { display: block; margin-bottom: 4px; color: var(--text-primary); font-size: var(--text-base); }
+
+/* ── Checkout modal (Nigeria / Paystack) ──────────────────── */
+.pay-modal { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; align-items: center; justify-content: center; padding: var(--space-5); background: rgba(14,28,47,.7); opacity: 0; pointer-events: none; transition: opacity var(--duration-base) var(--ease); overflow-y: auto; }
+.pay-modal.is-open { opacity: 1; pointer-events: auto; }
+.checkout-modal__card { width: 100%; max-width: 400px; padding: var(--space-8) var(--space-6); background: var(--bg-card); border-radius: var(--radius-xl); transform: translateY(20px); transition: transform var(--duration-base) var(--ease); }
+.pay-modal.is-open .checkout-modal__card { transform: translateY(0); }
+.checkout-modal__title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; color: var(--text-primary); margin-bottom: var(--space-2); }
+.checkout-modal__plan { font-size: var(--text-base); font-weight: 600; color: var(--text-body); margin-bottom: var(--space-2); }
+.checkout-modal__help { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-base); margin-bottom: var(--space-5); }
+.checkout-modal__field { margin-bottom: var(--space-4); }
+.checkout-modal__label { display: block; margin-bottom: var(--space-2); font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); }
+.checkout-modal__input { width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font: inherit; font-size: var(--text-base); color: var(--text-primary); background: var(--bg-card); }
+.checkout-modal__input:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 1px; border-color: var(--color-sky); }
+.checkout-modal__error { display: none; margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-error-text); }
+.checkout-modal__actions { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+.checkout-modal__cancel { padding: var(--space-2); border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--text-sm); color: var(--text-muted); }
+.checkout-modal__cancel:focus-visible { outline: 3px solid var(--color-sky); }
+@media (prefers-reduced-motion: reduce) { .pay-modal, .checkout-modal__card { transition: none; } }
+
+/* sticky bar: leave room so it never covers the footer */
+.has-sticky main { padding-bottom: 72px; }
+
+/* ── Home / International ─────────────────────────────────── */
+.trust-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-8); padding: 0; font-size: var(--text-sm); color: rgba(255,255,255,.8); }
+.trust-row li::before { content: "✓"; margin-right: 6px; color: var(--color-sky); font-weight: 800; }
+.intl-band { display: grid; gap: var(--space-6); align-items: center; padding: var(--space-8) var(--space-6); background: var(--bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); }
+.intl-band .btn { justify-self: start; }
+@media (min-width: 760px) { .intl-band { grid-template-columns: 1fr auto; padding: var(--space-10) var(--space-8); } }
+
+/* Ghost buttons on light sections (the base ghost style is for dark heroes) */
+.section .btn--ghost, .course-card .btn--ghost, .fmt-card .btn--ghost { color: var(--text-primary); border: 1.5px solid var(--color-border); background: transparent; }
+.section .btn--ghost:hover, .course-card .btn--ghost:hover, .fmt-card .btn--ghost:hover { background: var(--bg-card); border-color: var(--color-sky); }
+.incl__box h3 { margin-bottom: var(--space-3); }
+.about-strip__avatar .about-img{width:100%;height:100%;object-fit:cover;border-radius:20%}
+
+.checkout-modal__alt { padding: var(--space-2); border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--accent, #1D5FA8); text-decoration: underline; }
+.bank-panel { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface-2, #f4f7fb); font-size: var(--text-sm); }
+.bank-panel[hidden] { display: none; }
+.bank-panel__lead, .bank-panel__note { margin: 0 0 var(--space-3); }
+.bank-panel__list { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--space-3); margin: 0 0 var(--space-3); }
+.bank-panel__list dt { color: var(--text-muted); }
+.bank-panel__list dd { margin: 0; font-weight: 700; user-select: all; }

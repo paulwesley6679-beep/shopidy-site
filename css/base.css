@@ -8,6 +8,7 @@
 /* ── 1. DESIGN TOKENS ─────────────────────────────────────── */
 
 :root {
+  color-scheme: light;
 
   /* Brand palette — dark warm blue */
   --color-ink:         #0E1C2F;
@@ -35,7 +36,22 @@
 
   /* Accent */
   --color-gold:        #C9831A;
+  --color-gold-hover:  #B57416;
   --color-gold-bg:     #FEF0D6;
+
+  /* Semantic surface/text roles (these are what dark mode overrides).
+     Use these — not --color-white / --color-navy — for anything that
+     must adapt to the theme. --color-white stays literal white (text on
+     brand-coloured buttons); --color-navy stays literal navy (brand fills). */
+  --bg-card:           #FFFFFF;
+  --ink-strong:        #0E1C2F;
+  --accent-ink:        #1B3F6B;
+  --link:              #1D5FA8;
+  --link-hover:        #2468B8;
+  --color-success-border: #A7E0C8;
+  --color-danger-border:  #FAC7C7;
+  --color-error-text:  #C0392B;
+  --overlay-scrim:     rgba(14, 28, 47, 0.55);
 
   /* WhatsApp */
   --color-wa:          #075E54;
@@ -86,7 +102,7 @@
 
   /* Typography */
   --font-sans:    'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-display: 'Syne', sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
 
   --text-xs:    0.75rem;
   --text-sm:    0.8125rem;
@@ -111,6 +127,70 @@
   --z-overlay: 200;
   --z-modal:   300;
   --z-toast:   400;
+}
+
+
+/* ── 1b. DARK THEME ───────────────────────────────────────────
+   Activated by <html data-theme="dark">, set before first paint by
+   the inline script in partials/head-theme.html (stored choice, else
+   the OS preference). Only role tokens are overridden — brand fills
+   (navy hero, nav, footer, blue/gold/WhatsApp buttons) stay the same
+   so the brand reads identically in both themes.                      */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface:     #0A1322;
+  --color-surface-2:   #0F1C30;
+  --color-border:      #26405E;
+  --color-border-soft: #1A2D45;
+  --bg-card:           #132238;
+
+  --text-primary:      #EAF2FB;
+  --text-body:         #C5D5E8;
+  --text-muted:        #9AB0CA;
+  --text-ghost:        #6F86A3;
+
+  --ink-strong:        #EAF2FB;
+  --accent-ink:        #A9D3F2;
+  --link:              #7DBAEB;
+  --link-hover:        #A9D3F2;
+
+  --color-sky-pale:    rgba(74, 158, 219, 0.18);
+  --color-gold-bg:     rgba(201, 131, 26, 0.18);
+  --color-success:     #86EFAC;
+  --color-success-bg:  rgba(34, 197, 94, 0.14);
+  --color-success-border: rgba(134, 239, 172, 0.35);
+  --color-warning:     #FBC27A;
+  --color-warning-bg:  rgba(245, 158, 11, 0.14);
+  --color-danger:      #FCA5A5;
+  --color-danger-bg:   rgba(239, 68, 68, 0.14);
+  --color-danger-border:  rgba(252, 165, 165, 0.35);
+  --color-error-text:  #FCA5A5;
+  --overlay-scrim:     rgba(3, 8, 16, 0.72);
+
+  --shadow-xs:  0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.40);
+  --shadow-md:  0 6px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg:  0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] ::selection {
+  background-color: var(--color-navy-mid);
+  color: var(--color-white);
+}
+
+/* Soften photos slightly so they don't glare on dark surfaces */
+:root[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(0.92); }
+
+/* Smooth theme change — only after first paint (class added by theme.js) */
+html.theme-ready body,
+html.theme-ready .card,
+html.theme-ready .nav,
+html.theme-ready section {
+  transition: background-color var(--duration-base) var(--ease),
+              border-color var(--duration-base) var(--ease),
+              color var(--duration-base) var(--ease);
 }
 
 
@@ -218,7 +298,7 @@ p { text-wrap: pretty; }
 .text-display {
   font-family: var(--font-display);
   font-size: clamp(var(--text-3xl), 6vw, var(--text-5xl));
-  font-weight: 800;
+  font-weight: 700;
   line-height: var(--leading-tight);
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -227,7 +307,7 @@ p { text-wrap: pretty; }
 .text-h1 {
   font-family: var(--font-display);
   font-size: clamp(var(--text-2xl), 4.5vw, var(--text-4xl));
-  font-weight: 800;
+  font-weight: 700;
   line-height: var(--leading-tight);
   letter-spacing: -0.015em;
 }
@@ -289,5 +369,9 @@ p { text-wrap: pretty; }
 
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;600;700&display=swap" rel="stylesheet"/>
 */
+/* Typography: a softer, warmer display face. Headings are semi-bold (not black), UI controls stay in the body font.
+   "html body" raises specificity so these win over the page-level rules in layout.css / components.css. */
+html body :is(h1, h2, h3, h4, [class*="__title"], .hero__stat-num, .fmt-card__price) { font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+html body :is(.btn, button, input, select, textarea, summary, .nav__link, .nav__menu-link, .nav__drawer-link, .pay-btn, .eyebrow, .hero__eyebrow, header a:not(.logo)) { font-family: var(--font-sans); }

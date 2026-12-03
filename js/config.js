@@ -1,0 +1,2 @@
+/* Site settings. The Paystack PUBLIC key is the same one the original pages used. */
+window.SHOPIDY_CONFIG = { paystackKey: 'pk_live_8634abaf2650b157cb7471672829c787d983ca40', whatsapp: '2348168784078' };

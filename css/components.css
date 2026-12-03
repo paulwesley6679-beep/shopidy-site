@@ -12,7 +12,7 @@
   align-items: baseline;
   gap: 0;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
   text-decoration: none;
@@ -22,13 +22,13 @@
 
 .logo__shop {
   font-size: 1.125rem; /* 18px */
-  font-weight: 800;
+  font-weight: 700;
   color: inherit;
 }
 
 .logo__idy {
   font-size: 1.125rem;
-  font-weight: 800;
+  font-weight: 700;
   color: inherit;
   position: relative;
   display: inline-block;
@@ -110,7 +110,7 @@
   color: var(--color-white);
 }
 .btn--gold:hover {
-  background: #b57416;
+  background: var(--color-gold-hover);
   box-shadow: 0 4px 20px rgba(201, 131, 26, 0.35);
 }
 
@@ -128,7 +128,7 @@
 .btn--ghost {
   background: transparent;
   color: var(--color-white);
-  border: 1.5px solid rgba(255, 255, 255, 0.616);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
 }
 .btn--ghost:hover {
   background: rgba(255, 255, 255, 0.08);
@@ -138,14 +138,14 @@
 /* Text button — inline links */
 .btn--text {
   background: transparent;
-  color: var(--color-blue);
+  color: var(--link);
   padding: 0;
   height: auto;
   font-size: var(--text-sm);
   font-weight: 600;
 }
 .btn--text:hover {
-  color: var(--color-blue-warm);
+  color: var(--link-hover);
   text-decoration: underline;
 }
 
@@ -160,7 +160,6 @@
   height: 52px;
   padding: 0 var(--space-8);
   font-size: var(--text-base);
-  color: beige;
 }
 
 /* Full width */
@@ -185,7 +184,7 @@
 
 .badge--blue {
   background: var(--color-sky-pale);
-  color: var(--color-navy-mid);
+  color: var(--accent-ink);
 }
 
 .badge--gold {
@@ -223,7 +222,7 @@
 /* ── 4. CARDS ─────────────────────────────────────────────── */
 
 .card {
-  background: var(--color-white);
+  background: var(--bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -253,7 +252,7 @@
   background: linear-gradient(
     160deg,
     rgba(201, 131, 26, 0.04) 0%,
-    var(--color-white) 60%
+    var(--bg-card) 60%
   );
 }
 
@@ -266,7 +265,7 @@
   color: var(--color-white);
   font-family: var(--font-display);
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.1em;
   padding: 5px 44px;
   transform: rotate(45deg);
@@ -289,7 +288,7 @@
 .card__title {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
   line-height: var(--leading-tight);
 }
@@ -310,8 +309,8 @@
 .card__price {
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 900;
-  color: var(--color-navy);
+  font-weight: 700;
+  color: var(--ink-strong);
   line-height: 1;
 }
 
@@ -357,7 +356,7 @@
   align-items: center;
   justify-content: center;
   margin-top: 1px;
-  color: var(--color-navy-mid);
+  color: var(--accent-ink);
   font-size: 10px;
   font-weight: 700;
 }
@@ -369,7 +368,7 @@
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  background: var(--color-white);
+  background: var(--bg-card);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -400,15 +399,15 @@
 .price-card__name {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .price-card__amount {
   font-family: var(--font-display);
   font-size: var(--text-4xl);
-  font-weight: 900;
-  color: var(--color-navy);
+  font-weight: 700;
+  color: var(--ink-strong);
   line-height: 1;
   display: flex;
   align-items: flex-start;
@@ -564,7 +563,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-navy);
+  color: var(--ink-strong);
   font-size: 1.125rem;
   font-weight: 400;
   line-height: 1;
@@ -592,7 +591,7 @@
 
 /* links inside FAQ answers */
 .faq__answer a {
-  color: var(--color-blue);
+  color: var(--link);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -606,7 +605,7 @@
   gap: var(--space-4);
   align-items: flex-start;
   padding: var(--space-4) var(--space-5);
-  background: var(--color-white);
+  background: var(--bg-card);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   transition: border-color var(--duration-base) var(--ease);
@@ -653,18 +652,18 @@
 
 .who-box--yes {
   background: var(--color-success-bg);
-  border: 1px solid #A7E0C8;
+  border: 1px solid var(--color-success-border);
 }
 
 .who-box--no {
   background: var(--color-danger-bg);
-  border: 1px solid #FAC7C7;
+  border: 1px solid var(--color-danger-border);
 }
 
 .who-box__title {
   font-family: var(--font-display);
   font-size: var(--text-base);
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: var(--space-3);
 }
 
@@ -709,7 +708,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: var(--color-white);
+  background: var(--bg-card);
   border-top: 1px solid var(--color-border-soft);
   padding: var(--space-3) var(--space-5);
   display: flex;
@@ -729,8 +728,8 @@
 .sticky-bar__amount {
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 900;
-  color: var(--color-navy);
+  font-weight: 700;
+  color: var(--ink-strong);
   line-height: 1;
 }
 
@@ -775,7 +774,7 @@
 .trust-item__num {
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 900;
+  font-weight: 700;
   color: var(--color-sky);
   line-height: 1;
 }
@@ -814,7 +813,7 @@
 .cta-banner__title {
   font-family: var(--font-display);
   font-size: clamp(var(--text-2xl), 4vw, var(--text-3xl));
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-white);
   margin-bottom: var(--space-4);
   line-height: var(--leading-snug);

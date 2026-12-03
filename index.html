@@ -3,762 +3,368 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="SHOPIDY — Import Smart. Sell Big. Live Free. Importation classes and quality products for Nigerians."/>
-  <title>SHOPIDY — Links</title>
+  <!--@partial head-theme -->
+  <meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" content="#1D5FA8"/>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
+<script>(function(d){try{var s=localStorage.getItem('shopidy-theme'),t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme',t);d.classList.add('js')}catch(e){d.setAttribute('data-theme','light');d.classList.add('js')}})(document.documentElement)</script>
+<script>(function(d){var m='',src='stored';try{var s=localStorage.getItem('shopidy-market');if(s==='NG'||s==='INTL')m=s}catch(e){}if(!m){src='inferred';try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''],ng=tz.indexOf('Africa/')===0;for(var i=0;i<l.length;i++)if(/-NG$/i.test(l[i]))ng=true;m=ng?'NG':'INTL'}catch(e){m='INTL'}}d.setAttribute('data-market',m);d.setAttribute('data-market-source',src)})(document.documentElement)</script>
+<link rel="stylesheet" href="css/market.css"/>
+<script src="js/theme.js" defer></script>
+<script src="js/market.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/motion.js" defer></script>
+  <!--@end-->
+  <meta name="description" content="Learn to source from China with Idy (1688 and Pinduoduo training), or have her source for you. Training for Nigeria and a private programme for clients abroad."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="SHOPIDY"/>
+  <meta property="og:title" content="SHOPIDY — Learn to Import from China, or Have Idy Source for You"/>
+  <meta property="og:description" content="Learn to source from China with Idy (1688 and Pinduoduo training), or have her source for you. Training for Nigeria and a private programme for clients abroad."/>
+  <meta property="og:image" content="https://shop-idy.com.ng/assets/og-card.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:url" content="https://shop-idy.com.ng/"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="canonical" href="https://shop-idy.com.ng/"/>
+  <title>SHOPIDY — Learn to Import from China, or Have Idy Source for You</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;600;700&display=swap" rel="stylesheet"/>
 
-  <style>
-    :root {
-      --navy:      #102A4C;
-      --navy-deep: #080F1A;
-      --navy-mid:  #1B3F6B;
-      --blue:      #1D5FA8;
-      --sky:       #4A9EDB;
-      --gold:      #C9831A;
-      --wa:        #075E54;
-      --white:     #FFFFFF;
-      --border:    rgba(255,255,255,0.07);
-      --text-soft: rgba(184,212,238,0.7);
-      --font-sans:    'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-display: 'Syne', sans-serif;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 100%; -webkit-text-size-adjust: 100%; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--navy-deep);
-      min-height: 100vh;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 2.5rem 1.25rem 4rem;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* ── CANVAS ── */
-    #bg {
-      position: fixed;
-      inset: 0;
-      width: 100%; height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* ── CONTENT ── */
-    .wrap {
-      width: 100%;
-      max-width: 420px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ── PROFILE ── */
-    .profile {
-      text-align: center;
-      margin-bottom: 2.5rem;
-      animation: fadeUp 0.7s 0.1s var(--ease) both;
-    }
-
-    .avatar-ring {
-      width: 90px; height: 90px;
-      border-radius: 50%;
-      margin: 0 auto 1rem;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* spinning gradient ring */
-    .avatar-ring::before {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      background: conic-gradient(
-        from 0deg,
-        var(--sky),
-        var(--gold),
-        var(--blue),
-        var(--sky)
-      );
-      animation: spin 3s linear infinite;
-      z-index: 0;
-    }
-
-    .avatar-ring::after {
-      content: '';
-      position: absolute;
-      inset: 2px;
-      border-radius: 50%;
-      background: var(--navy-deep);
-      z-index: 1;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .avatar-inner {
-      position: relative;
-      z-index: 2;
-      width: 76px; height: 76px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--sky) 0%, var(--navy-mid) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .logo {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.02em;
-      line-height: 1;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .logo__idy {
-      position: relative;
-      display: inline-block;
-      padding-bottom: 3px;
-    }
-
-    .logo__idy::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 100%; height: 2.5px;
-      background: var(--gold);
-      border-radius: 999px;
-    }
-
-    .profile__name {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.01em;
-    }
-
-    .profile__handle {
-      font-size: 0.8125rem;
-      color: var(--text-soft);
-      margin-top: 0.25rem;
-    }
-
-    .profile__bio {
-      font-size: 0.8125rem;
-      color: var(--text-soft);
-      line-height: 1.75;
-      margin-top: 0.625rem;
-      max-width: 300px;
-      margin-inline: auto;
-    }
-
-    /* ── STAT PILLS ── */
-    .stat-row {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .stat-pill {
-      background: rgba(74,158,219,0.1);
-      border: 1px solid rgba(74,158,219,0.2);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      color: var(--sky);
-      letter-spacing: 0.03em;
-    }
-
-    /* ── SECTION LABEL ── */
-    .section-label {
-      font-size: 0.625rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(74,158,219,0.4);
-      margin-bottom: 0.5rem;
-      padding-left: 0.25rem;
-    }
-
-    .links-group {
-      margin-bottom: 1.375rem;
-      animation: fadeUp 0.6s var(--ease) both;
-    }
-    .links-group:nth-child(2) { animation-delay: 0.15s; }
-    .links-group:nth-child(3) { animation-delay: 0.22s; }
-    .links-group:nth-child(4) { animation-delay: 0.29s; }
-    .links-group:nth-child(5) { animation-delay: 0.36s; }
-
-    /* ── LINK CARD ── */
-    .link-card {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 0.875rem 1rem;
-      margin-bottom: 0.5rem;
-      text-decoration: none;
-      color: var(--white);
-      position: relative;
-      overflow: hidden;
-      transition:
-        background 220ms var(--ease),
-        border-color 220ms var(--ease),
-        transform 160ms var(--ease),
-        box-shadow 220ms var(--ease);
-      -webkit-tap-highlight-color: transparent;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .link-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.05) 0%,
-        transparent 60%
-      );
-      pointer-events: none;
-    }
-
-    /* shimmer */
-    .link-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: -120%;
-      width: 80%; height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,0.06),
-        transparent
-      );
-      transition: left 0.6s var(--ease);
-      pointer-events: none;
-    }
-
-    .link-card:hover {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(74,158,219,0.45);
-      transform: translateY(-2px) scale(1.005);
-      box-shadow:
-        0 12px 40px rgba(10,28,47,0.5),
-        0 0 0 1px rgba(74,158,219,0.1) inset;
-    }
-    .link-card:hover::before { left: 140%; }
-    .link-card:active { transform: scale(0.98); }
-
-    /* card variants */
-    .link-card--hot {
-      border-color: rgba(201,131,26,0.25);
-      background: rgba(201,131,26,0.06);
-    }
-    .link-card--hot:hover {
-      border-color: rgba(201,131,26,0.6);
-      background: rgba(201,131,26,0.11);
-      box-shadow: 0 12px 40px rgba(201,131,26,0.2), 0 0 0 1px rgba(201,131,26,0.1) inset;
-    }
-
-    .link-card--wa {
-      border-color: rgba(7,94,84,0.4);
-      background: rgba(7,94,84,0.15);
-    }
-    .link-card--wa:hover {
-      border-color: rgba(37,211,102,0.5);
-      background: rgba(7,94,84,0.25);
-      box-shadow: 0 12px 40px rgba(37,211,102,0.12), 0 0 0 1px rgba(37,211,102,0.08) inset;
-    }
-
-    .link-card--proc {
-      border-color: rgba(74,158,219,0.22);
-      background: rgba(29,95,168,0.1);
-    }
-    .link-card--proc:hover {
-      border-color: rgba(74,158,219,0.55);
-      background: rgba(29,95,168,0.18);
-    }
-
-    /* ── CARD PARTS ── */
-    .link-card__icon {
-      width: 46px; height: 46px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.07);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.375rem;
-      flex-shrink: 0;
-      transition: transform 200ms var(--ease);
-      position: relative; z-index: 1;
-    }
-    .link-card:hover .link-card__icon { transform: scale(1.1) rotate(-3deg); }
-    .link-card--hot  .link-card__icon { background: rgba(201,131,26,0.14); }
-    .link-card--wa   .link-card__icon { background: rgba(7,94,84,0.3); }
-    .link-card--proc .link-card__icon { background: rgba(74,158,219,0.14); }
-
-    .link-card__text { flex: 1; min-width: 0; position: relative; z-index: 1; }
-
-    .link-card__title {
-      font-family: var(--font-display);
-      font-size: 0.9375rem;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .link-card__sub {
-      font-size: 0.75rem;
-      color: var(--text-soft);
-      margin-top: 0.2rem;
-      line-height: 1.4;
-    }
-
-    .link-card__price {
-      font-family: var(--font-display);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--sky);
-      margin-top: 0.2rem;
-    }
-    .link-card--hot  .link-card__price { color: var(--gold); }
-
-    .link-card__arrow {
-      font-size: 1.25rem;
-      color: rgba(255,255,255,0.15);
-      flex-shrink: 0;
-      position: relative; z-index: 1;
-      transition: color 200ms var(--ease), transform 200ms var(--ease);
-    }
-    .link-card:hover .link-card__arrow {
-      color: rgba(255,255,255,0.6);
-      transform: translateX(4px);
-    }
-
-    /* hot pill */
-    .hot-pill {
-      position: absolute;
-      top: 10px; right: 38px;
-      background: var(--gold);
-      color: var(--white);
-      font-family: var(--font-display);
-      font-size: 0.5625rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      z-index: 2;
-      animation: hotPulse 2s ease-in-out infinite;
-    }
-    @keyframes hotPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(201,131,26,0.4); }
-      50%       { box-shadow: 0 0 0 5px rgba(201,131,26,0); }
-    }
-
-    /* ── FOOTER ── */
-    .bio-footer {
-      text-align: center;
-      margin-top: 1.75rem;
-      animation: fadeUp 0.5s 0.5s var(--ease) both;
-    }
-    .bio-footer__text {
-      font-size: 0.625rem;
-      color: rgba(255,255,255,0.15);
-      letter-spacing: 0.05em;
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-      #bg { display: none; }
-      body { background: var(--navy); }
-    }
-  </style>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/training.css"/>
+  <link rel="stylesheet" href="css/brand.css"/>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <canvas id="bg" aria-hidden="true"></canvas>
+  <!--@partial nav active="home" wa="Hi%20SHOPIDY!%20I'm%20not%20sure%20which%20training%20or%20service%20is%20right%20for%20me.%20Can%20you%20guide%20me%3F" -->
+  <header>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="logo" aria-label="SHOPIDY home">
+          <span class="logo__shop">SHOP</span><span class="logo__idy">IDY</span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li data-market-only="INTL">
+            <details class="nav__menu">
+              <summary class="nav__link">Programmes</summary>
+              <ul class="nav__menu-panel" role="list">
+                <li><a href="international.html" class="nav__menu-link">All programmes</a></li>
+                <li><a href="international-programme.html" class="nav__menu-link">1688 + Pinduoduo</a></li>
+                <li><a href="international-hair.html" class="nav__menu-link">Hair Importation</a></li>
+                <li><a href="international-shein.html" class="nav__menu-link">SHEIN Bale &amp; Bangladesh</a></li>
+                <li><a href="international-gadget.html" class="nav__menu-link">Gadget Importation</a></li>
+              </ul>
+            </details>
+          </li>
+          <li data-market-only="NG">
+            <details class="nav__menu">
+              <summary class="nav__link">Learn</summary>
+              <ul class="nav__menu-panel" role="list">
+                <li><a href="learn.html"     class="nav__menu-link">All courses</a></li>
+                <li><a href="1688.html"      class="nav__menu-link">1688 Importation</a></li>
+                <li><a href="pinduoduo.html" class="nav__menu-link">Pinduoduo</a></li>
+                <li data-market-only="NG"><a href="gadget.html" class="nav__menu-link">Gadget Importation</a></li>
+                <li data-market-only="NG"><a href="hair.html" class="nav__menu-link">Hair Importation</a></li>
+                <li data-market-only="NG"><a href="shein.html" class="nav__menu-link">SHEIN Bale &amp; Bangladesh</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="procurement.html" class="nav__link">Source for me</a></li>
+          <li><a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20not%20sure%20which%20training%20or%20service%20is%20right%20for%20me.%20Can%20you%20guide%20me%3F"
+                 target="_blank" rel="noopener noreferrer" class="nav__link">Ask Idy</a></li>
+        </ul>
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20not%20sure%20which%20training%20or%20service%20is%20right%20for%20me.%20Can%20you%20guide%20me%3F"
+             target="_blank" rel="noopener noreferrer" class="nav__cta">💬 Chat Us</a>
+          <button class="nav__burger" aria-label="Open menu" aria-expanded="false"
+                  aria-controls="nav-drawer" onclick="toggleNav(this)">
+            <span class="nav__burger-line"></span>
+            <span class="nav__burger-line"></span>
+            <span class="nav__burger-line"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="market-bar" data-market-bar>
+      <div class="market-bar__inner">
+        <span class="market-bar__label" aria-hidden="true">Showing prices for</span>
+        <div class="market-switch" role="radiogroup" aria-label="Show prices for Africa or outside Africa">
+          <button type="button" role="radio" aria-checked="false" class="market-switch__opt" data-market-set="NG">Africa (₦)</button>
+          <button type="button" role="radio" aria-checked="false" class="market-switch__opt" data-market-set="INTL">Outside Africa (US$)</button>
+        </div>
+      </div>
+    </div>
+    <div id="nav-drawer" class="nav__drawer" aria-hidden="true">
+      <ul class="nav__drawer-links" role="list">
+        <li><a href="index.html" class="nav__drawer-link is-active">Home</a></li>
+        <li class="nav__drawer-group" aria-hidden="true" data-market-only="NG">Learn</li>
+        <li data-market-only="NG"><a href="learn.html"     class="nav__drawer-link nav__drawer-link--sub">All courses</a></li>
+        <li data-market-only="NG"><a href="1688.html"      class="nav__drawer-link nav__drawer-link--sub">1688 Importation</a></li>
+        <li data-market-only="NG"><a href="pinduoduo.html" class="nav__drawer-link nav__drawer-link--sub">Pinduoduo</a></li>
+        <li data-market-only="NG"><a href="gadget.html" class="nav__drawer-link nav__drawer-link--sub">Gadget Importation</a></li>
+        <li data-market-only="NG"><a href="hair.html" class="nav__drawer-link nav__drawer-link--sub">Hair Importation</a></li>
+        <li data-market-only="NG"><a href="shein.html" class="nav__drawer-link nav__drawer-link--sub">SHEIN Bale &amp; Bangladesh</a></li>
+        <li class="nav__drawer-group" aria-hidden="true" data-market-only="INTL">Programmes</li>
+        <li data-market-only="INTL"><a href="international.html" class="nav__drawer-link nav__drawer-link--sub">All programmes</a></li>
+        <li data-market-only="INTL"><a href="international-programme.html" class="nav__drawer-link nav__drawer-link--sub">1688 + Pinduoduo</a></li>
+        <li data-market-only="INTL"><a href="international-hair.html" class="nav__drawer-link nav__drawer-link--sub">Hair Importation</a></li>
+        <li data-market-only="INTL"><a href="international-shein.html" class="nav__drawer-link nav__drawer-link--sub">SHEIN Bale &amp; Bangladesh</a></li>
+        <li data-market-only="INTL"><a href="international-gadget.html" class="nav__drawer-link nav__drawer-link--sub">Gadget Importation</a></li>
+        <li><a href="procurement.html" class="nav__drawer-link">Source for me</a></li>
+        <li><a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20not%20sure%20which%20training%20or%20service%20is%20right%20for%20me.%20Can%20you%20guide%20me%3F"
+               target="_blank" rel="noopener noreferrer" class="nav__drawer-link">Ask Idy</a></li>
+      </ul>
+      <a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20not%20sure%20which%20training%20or%20service%20is%20right%20for%20me.%20Can%20you%20guide%20me%3F"
+         target="_blank" rel="noopener noreferrer" class="btn btn--wa btn--full">
+        💬 Chat Us on WhatsApp
+      </a>
+    </div>
+  </header>
+  <!--@end-->
 
-  <div class="wrap">
+  <main class="page__main nav-offset" id="main">
+    <section class="hero hero--idy" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title">Import from China with Idy, using just your phone.</h1>
+          <p class="hero__sub" data-market-only="NG">Learn to find reliable suppliers, avoid scams and ship your own products, step by step. Prefer not to do it yourself? Idy can source for you.</p>
+          <p class="hero__sub" data-market-only="INTL">Learn 1688 and Pinduoduo together in private one-on-one sessions with Idy, or ask her how sourcing can work for your country.</p>
+          <div class="hero__actions">
+            <a href="learn.html" class="btn btn--primary btn--lg" data-market-only="NG">Start learning</a>
+            <a href="international.html" class="btn btn--primary btn--lg" data-market-only="INTL">See the programmes</a>
+            <a href="procurement.html" class="btn btn--ghost btn--lg">Get items sourced</a>
+          </div>
+          <ul class="trust-row" role="list">
+            <li>Taught directly by Idy</li>
+            <li>Over 1,000 Africans taught</li>
+            <li data-market-only="NG">Prerecorded lessons you keep for life</li>
+            <li data-market-only="INTL">Private sessions on Zoom</li>
+          </ul>
+        </div>
+        <div class="hero__visual" data-tilt>
+          <svg class="hero__route" viewBox="0 0 500 90" aria-hidden="true" focusable="false"><path d="M6 70 C 90 10, 170 10, 250 50 S 420 90, 494 24"/></svg>
+          <div class="hero__tilt">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="arch"><img src="assets/coach.jpg" alt="Idy, who teaches China importation" width="520" height="650" fetchpriority="high"/></div>
+            <div class="sticker sticker--a">Idy<small>Teaches you herself</small></div>
+            <div class="sticker sticker--b">Phone + data<small>is all you need to start</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- PROFILE -->
-    <div class="profile">
-      <div class="avatar-ring">
-        <div class="avatar-inner">
-          <a href="home.html" class="logo" aria-label="SHOPIDY home">
-            SHOP<span class="logo__idy">IDY</span>
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="proof__head">
+        <h2 id="proof-title">Messages from customers when their goods arrived</h2>
+        <p>Screenshots shared with Idy by people she has taught or sourced for.</p>
+      </div>
+      <div class="proof__track">
+        <figure class="proof__item" style="margin:0"><img src="assets/proof-1.jpg" alt="Screenshot of a customer message after their goods arrived" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item" style="margin:0"><img src="assets/proof-2.jpg" alt="Screenshot of a customer message after their goods arrived" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item" style="margin:0"><img src="assets/proof-3.jpg" alt="Screenshot of a customer message after their goods arrived" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item" style="margin:0"><img src="assets/proof-4.jpg" alt="Screenshot of a customer message after their goods arrived" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item" style="margin:0"><img src="assets/proof-5.jpg" alt="Screenshot of a customer message after their goods arrived" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item" style="margin:0"><img src="assets/proof-6.jpg" alt="Screenshot of a customer message after their goods arrived" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item proof__dup" aria-hidden="true" style="margin:0"><img src="assets/proof-1.jpg" alt="" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item proof__dup" aria-hidden="true" style="margin:0"><img src="assets/proof-2.jpg" alt="" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item proof__dup" aria-hidden="true" style="margin:0"><img src="assets/proof-3.jpg" alt="" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item proof__dup" aria-hidden="true" style="margin:0"><img src="assets/proof-4.jpg" alt="" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item proof__dup" aria-hidden="true" style="margin:0"><img src="assets/proof-5.jpg" alt="" width="520" height="650" loading="lazy" decoding="async"/></figure>
+        <figure class="proof__item proof__dup" aria-hidden="true" style="margin:0"><img src="assets/proof-6.jpg" alt="" width="520" height="650" loading="lazy" decoding="async"/></figure>
+      </div>
+    </section>
+
+    <section class="platforms" aria-label="Platforms you will learn">
+      <div class="container">
+        <p class="platforms__label">Learn on the real apps</p>
+        <ul class="platforms__row" role="list">
+          <li><img src="assets/logo-1688.png" alt="" width="56" height="56" loading="lazy"/><span>1688</span></li>
+          <li><img src="assets/logo-pdd.png" alt="" width="56" height="56" loading="lazy"/><span>Pinduoduo</span></li>
+          <li><img src="assets/logo-xy.png" alt="" width="56" height="56" loading="lazy"/><span>Xianyu</span></li>
+        </ul>
+        <p class="platforms__note">Not affiliated with these platforms.</p>
+      </div>
+    </section>
+
+    <section class="hub-section" id="journeys" aria-labelledby="journeys-title">
+      <div class="container">
+        <h2 class="hub-section__title" id="journeys-title">What do you need right now?</h2>
+        <p class="hub-section__sub">Learn to do it yourself, or hand it to Idy. You can switch later.</p>
+        <div class="offers offers--2">
+          <article class="offer offer--main">
+            <span class="stamp">Most popular</span>
+            <span class="offer__route">Do it yourself</span>
+            <h3 class="offer__title">Learn</h3>
+            <ul class="offer__list">
+              <li>Spot scams and check suppliers before you send money</li>
+              <li>Find products, negotiate and place your own orders</li>
+              <li>1688 for bulk and factory pricing, Pinduoduo for a first order</li>
+              <li data-market-only="NG">Group lessons, or private one-on-one with Idy</li>
+            </ul>
+            <ul class="offer__prices" role="list">
+              <li data-market-only="NG"><span>Group lessons from</span><strong><!--@price item="pinduoduo-group"-->₦10,000<!--@end--></strong></li>
+              <li data-market-only="INTL"><span>Full private programme</span><strong>US$79.99</strong></li>
+            </ul>
+            <div class="offer__actions">
+              <a href="learn.html" class="btn btn--primary btn--full" data-market-only="NG">See the training</a>
+              <a href="international.html" class="btn btn--primary btn--full" data-market-only="INTL">See the programmes</a>
+            </div>
+          </article>
+          <article class="offer">
+            <span class="offer__route">Let Idy do it</span>
+            <h3 class="offer__title">Source for me</h3>
+            <ul class="offer__list">
+              <li>Send links or pictures of what you want</li>
+              <li>Idy sources, pays the supplier and arranges delivery</li>
+              <li>Three service levels, depending on how much you want her to handle</li>
+            </ul>
+            <ul class="offer__prices" role="list">
+              <li data-market-only="NG"><span>Commitment fee to begin</span><strong>from ₦5,000</strong></li>
+              <li data-market-only="INTL"><span>Commitment fee to begin</span><strong>US$10</strong></li>
+            </ul>
+            <div class="offer__actions"><a href="procurement.html" class="btn btn--ghost-dark btn--full">See how sourcing works</a></div>
+          </article>
+        </div>
+        <p class="hub-note">Not sure which to choose? <a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20not%20sure%20which%20training%20or%20service%20is%20right%20for%20me.%20Can%20you%20guide%20me%3F" target="_blank" rel="noopener noreferrer" data-market-only="NG">Ask Idy on WhatsApp</a><a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20outside%20Africa.%20Can%20you%20tell%20me%20what's%20available%20for%20international%20customers%3F" target="_blank" rel="noopener noreferrer" data-market-only="INTL">Ask Idy on WhatsApp</a>. It is free to ask.</p>
+      </div>
+    </section>
+
+    <section class="hub-section" id="how" aria-labelledby="how-title">
+      <div class="container--narrow">
+        <h2 class="hub-section__title" id="how-title">Simple from the first message</h2>
+        <ol class="steps" data-market-only="NG">
+          <li><strong>Pick a path</strong>Learn, source, or ask Idy first.</li>
+          <li><strong>Pay securely</strong>Training is paid by card on Paystack, or by bank transfer. We confirm the payment before anything else happens.</li>
+          <li><strong>Message Idy</strong>After payment, use the WhatsApp button. She confirms your next steps.</li>
+          <li><strong>Get started</strong>Learn with Idy, or send what you want sourced.</li>
+        </ol>
+        <ol class="steps" data-market-only="INTL">
+          <li><strong>Message Idy</strong>Tell her what you want to learn or source.</li>
+          <li><strong>Agree how to book</strong>Idy confirms the details and how to pay by PayPal.</li>
+          <li><strong>Start with Idy</strong>Your sessions are arranged directly with her.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="say-title">
+      <div class="container">
+        <h2 id="say-title">What students say</h2>
+        <p class="say__note">Messages students sent to Idy. Personal details are hidden.</p>
+        <div class="say">
+        <figure class="say__item"><img src="assets/review-s1.jpg" alt="Screenshot of a message from one of Idy's students" width="560" height="700" loading="lazy" decoding="async"/></figure>
+        <figure class="say__item"><img src="assets/review-s2.jpg" alt="Screenshot of a message from one of Idy's students" width="560" height="700" loading="lazy" decoding="async"/></figure>
+        <figure class="say__item"><img src="assets/review-s3.jpg" alt="Screenshot of a message from one of Idy's students" width="560" height="700" loading="lazy" decoding="async"/></figure>
+        <figure class="say__item"><img src="assets/review-s4.jpg" alt="Screenshot of a message from one of Idy's students" width="560" height="700" loading="lazy" decoding="async"/></figure>
+        <figure class="say__item"><img src="assets/review-s5.jpg" alt="Screenshot of a message from one of Idy's students" width="560" height="700" loading="lazy" decoding="async"/></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-section" aria-labelledby="about-title">
+      <div class="container--narrow">
+        <h2 class="hub-section__title" id="about-title">Taught by someone who actually does this</h2>
+        <div class="about-strip">
+          <div class="about-strip__avatar"><img src="assets/coach-2.jpg" alt="Idy, SHOPIDY founder" width="120" height="120" loading="lazy" class="about-img"/></div>
+          <div>
+            <div class="about-strip__title">Hi, I'm Idy 👋</div>
+            <p class="about-strip__body">I started importing from China as a student, to make money while in school. I found I could source products directly from China and resell them in my country. People kept asking me to show them how, and that is what made me start teaching.</p>
+            <p class="about-strip__body">Today I have helped over 1,000 Africans learn to source and import from China themselves.</p>
+            <p class="social-row"><a href="https://www.instagram.com/sh0p_idy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> Instagram</a><a href="https://www.tiktok.com/@shop_idy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 5 4.5"/></svg> TikTok</a></p>
+          </div>
+        </div>
+        <p class="fineprint" style="margin-top:var(--space-6)"><strong>This is not a get-rich-quick scheme.</strong> Your results depend on your product choice, research, capital, pricing, marketing and business decisions. We provide the knowledge and guidance; how you use it is up to you.</p>
+      </div>
+    </section>
+
+    <section class="hub-section" aria-labelledby="cta-title">
+      <div class="container--narrow" style="text-align:center">
+        <h2 class="hub-section__title" id="cta-title">Not sure where to begin?</h2>
+        <p class="hub-section__sub">Message Idy. Tell her what you want to import and she will point you the right way.</p>
+        <div class="page-hero__actions" style="justify-content:center">
+          <a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20not%20sure%20which%20training%20or%20service%20is%20right%20for%20me.%20Can%20you%20guide%20me%3F" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn--lg" data-market-only="NG">💬 Chat with Idy</a>
+          <a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20outside%20Africa.%20Can%20you%20tell%20me%20what's%20available%20for%20international%20customers%3F" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn--lg" data-market-only="INTL">💬 Chat with Idy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--@partial footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="logo logo--sm" aria-label="SHOPIDY home">
+            <span class="logo__shop">SHOP</span><span class="logo__idy">IDY</span>
           </a>
+          <p class="footer__tagline">Import Smart. Sell Big. Live Free.</p>
+          <div class="footer__whatsapp">📱 <strong>08168784078</strong></div>
+          <p class="footer__hours">Idy replies Monday to Friday, 8am to 6pm (Nigeria time). Closed on weekends.</p>
+          <div class="footer__market">
+            <span class="footer__market-label" aria-hidden="true">Showing prices for</span>
+            <div class="market-switch" role="radiogroup" aria-label="Show prices for Africa or outside Africa">
+              <button type="button" role="radio" aria-checked="false" class="market-switch__opt" data-market-set="NG">Africa (₦)</button>
+              <button type="button" role="radio" aria-checked="false" class="market-switch__opt" data-market-set="INTL">Outside Africa (US$)</button>
+            </div>
+          </div>
         </div>
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <div class="footer__nav-group" data-market-only="NG">
+            <div class="footer__nav-title">Learn</div>
+            <ul class="footer__nav-links" role="list">
+              <li><a href="learn.html" class="footer__nav-link">All training</a></li>
+              <li><a href="1688.html" class="footer__nav-link">1688 Importation</a></li>
+              <li><a href="pinduoduo.html" class="footer__nav-link">Pinduoduo</a></li>
+              <li data-market-only="NG"><a href="gadget.html" class="footer__nav-link">Gadget Importation</a></li>
+              <li><a href="hair.html" class="footer__nav-link">Hair Importation</a></li>
+              <li><a href="shein.html" class="footer__nav-link">SHEIN Bale &amp; Bangladesh</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-group" data-market-only="INTL">
+            <div class="footer__nav-title">Programmes</div>
+            <ul class="footer__nav-links" role="list">
+              <li><a href="international.html" class="footer__nav-link">All programmes</a></li>
+              <li><a href="international-programme.html" class="footer__nav-link">1688 + Pinduoduo</a></li>
+              <li><a href="international-hair.html" class="footer__nav-link">Hair Importation</a></li>
+              <li><a href="international-shein.html" class="footer__nav-link">SHEIN Bale &amp; Bangladesh</a></li>
+              <li><a href="international-gadget.html" class="footer__nav-link">Gadget Importation</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-group">
+            <div class="footer__nav-title">Source</div>
+            <ul class="footer__nav-links" role="list">
+              <li><a href="procurement.html" class="footer__nav-link">Procurement</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-group">
+            <div class="footer__nav-title">Get Guidance</div>
+            <ul class="footer__nav-links" role="list">
+              <li><a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I'm%20not%20sure%20which%20training%20or%20service%20is%20right%20for%20me.%20Can%20you%20guide%20me%3F" target="_blank" rel="noopener noreferrer" class="footer__nav-link">Talk to Idy on WhatsApp</a></li>
+              <li><a href="https://www.instagram.com/sh0p_idy" target="_blank" rel="noopener noreferrer" class="footer__nav-link">Instagram</a></li>
+              <li><a href="https://www.tiktok.com/@shop_idy" target="_blank" rel="noopener noreferrer" class="footer__nav-link">TikTok</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <div class="profile__name">SHOPIDY</div>
-      <div class="profile__handle">@shopidy</div>
-      <p class="profile__bio">
-        🇨🇳 The Right Guide To Importing From China YOURSELF<br/>
-        (No Agent Needed)<br/>
-        But if you need an agent, we can import for you.<br/>
-        📦 Quality products shipped to your door<br/>
-        🇳🇬 Built for African hustlers
-      </p>
-      <div class="stat-row">
-        <span class="stat-pill">500+ Students</span>
-        <span class="stat-pill">2 Platforms</span>
-        <span class="stat-pill">🔥 Verified</span>
+      <div class="footer__bottom">
+        <p class="footer__copy">© SHOPIDY. All rights reserved.</p>
       </div>
     </div>
-
-
-    <!-- CLASSES -->
-    <div class="links-group">
-      <div class="section-label">Importation Classes</div>
-
-      <a href="pinduoduo.html" class="link-card">
-        <div class="link-card__icon">📱</div>
-        <div class="link-card__text">
-          <div class="link-card__title">Pinduoduo Class</div>
-          <div class="link-card__sub"> Beginner-friendly · Low capital start</div>
-          <div class="link-card__price">From ₦10,000</div>
-        </div>
-        <div class="link-card__arrow">›</div>
-      </a>
-
-      <a href="1688.html" class="link-card">
-        <div class="link-card__icon">🏭</div>
-        <div class="link-card__text">
-          <div class="link-card__title">1688 Class</div>
-          <div class="link-card__sub">For bulk importing. Source products at wholesale prices from direct factories.</div>
-          <div class="link-card__price">From ₦15,000</div>
-        </div>
-        <div class="link-card__arrow">›</div>
-      </a>
-    </div>
-
-
-    <!-- PROCUREMENT -->
-    <div class="links-group">
-      <div class="section-label">Personal Shopping</div>
-
-      <a href="procurement.html" class="link-card link-card--proc">
-        <div class="link-card__icon">🛒</div>
-        <div class="link-card__text">
-          <div class="link-card__title">Procurement Service</div>
-          <div class="link-card__sub">Want us to import for you? Send links  or pictures of products you want, we’ll handle everything</div>
-          <div class="link-card__price">From 7% service fee</div>
-        </div>
-        <div class="link-card__arrow">›</div>
-      </a>
-    </div>
-
-
-    <!-- PRODUCTS -->
-    <div class="links-group">
-      <div class="section-label">Ready to buy products, shop products we sell below.</div>
-
-      <a href="products.html#blender" class="link-card link-card--hot">
-        <div class="link-card__icon">🥤</div>
-        <div class="link-card__text">
-          <div class="link-card__title">Portable Rechargeable Blender</div>
-          <div class="link-card__sub">Works without NEPA · Blend anywhere</div>
-          <div class="link-card__price">₦21,000</div>
-        </div>
-        <span class="hot-pill">🔥 HOT</span>
-        <div class="link-card__arrow">›</div>
-      </a>
-
-      <a href="products.html#washer" class="link-card">
-        <div class="link-card__icon">🧺</div>
-        <div class="link-card__text">
-          <div class="link-card__title">4.5KG Mini Washing Machine</div>
-          <div class="link-card__sub">Compact · Perfect for students & small spaces</div>
-          <div class="link-card__price">₦70,000</div>
-        </div>
-        <div class="link-card__arrow">›</div>
-      </a>
-    </div>
-
-
-    <!-- WHATSAPP -->
-    <div class="links-group">
-      <div class="section-label">Talk to Us</div>
-
-      <a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I%20found%20you%20on%20TikTok%20and%20I%27d%20like%20to%20know%20more."
-         target="_blank" rel="noopener noreferrer"
-         class="link-card link-card--wa">
-        <div class="link-card__icon">💬</div>
-        <div class="link-card__text">
-          <div class="link-card__title">Chat on WhatsApp</div>
-          <div class="link-card__sub">Ask questions · Place orders · Get help</div>
-        </div>
-        <div class="link-card__arrow">›</div>
-      </a>
-    </div>
-
-
-    <div class="bio-footer">
-      <p class="bio-footer__text">© 2025 SHOPIDY · Import Smart. Sell Big. Live Free.</p>
-    </div>
-
+  </footer>
+  <div class="mbar" role="region" aria-label="Quick contact">
+    <a href="https://wa.me/2348168784078?text=Hi%20SHOPIDY!%20I%27d%20like%20to%20ask%20a%20question." target="_blank" rel="noopener noreferrer" class="btn btn--wa">💬 Chat with Idy</a>
+    <a href="procurement.html" class="btn btn--primary">Source for me</a>
   </div>
-
-
-  <script>
-  (function () {
-    const canvas = document.getElementById('bg');
-    const ctx    = canvas.getContext('2d');
-    let W, H;
-
-    function resize() {
-      W = canvas.width  = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    /* ── AURORA WAVES ── */
-    class Aurora {
-      constructor(hue, y, amp, speed, alpha) {
-        this.hue   = hue;
-        this.y     = y;
-        this.amp   = amp;
-        this.speed = speed;
-        this.alpha = alpha;
-        this.t     = Math.random() * 1000;
-      }
-      draw() {
-        this.t += this.speed;
-        ctx.beginPath();
-        ctx.moveTo(0, H);
-        for (let x = 0; x <= W; x += 4) {
-          const y = this.y
-            + Math.sin(x * 0.006 + this.t * 0.8) * this.amp
-            + Math.sin(x * 0.003 + this.t * 0.5) * (this.amp * 0.5)
-            + Math.sin(x * 0.001 + this.t * 0.3) * (this.amp * 0.3);
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(W, H);
-        ctx.closePath();
-        const g = ctx.createLinearGradient(0, this.y - this.amp, 0, this.y + this.amp * 2);
-        g.addColorStop(0, `hsla(${this.hue},80%,55%,${this.alpha})`);
-        g.addColorStop(1, `hsla(${this.hue},80%,30%,0)`);
-        ctx.fillStyle = g;
-        ctx.fill();
-      }
-    }
-
-    /* ── ORB ── */
-    class Orb {
-      constructor() { this.reset(true); }
-      reset(init) {
-        this.x  = Math.random() * W;
-        this.y  = init ? Math.random() * H : H + 100;
-        this.r  = 80 + Math.random() * 200;
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = -(0.15 + Math.random() * 0.3);
-        this.hue   = [210, 195, 38, 220][Math.floor(Math.random() * 4)];
-        this.alpha = 0.06 + Math.random() * 0.1;
-        this.pulse = Math.random() * Math.PI * 2;
-        this.pulseSpeed = 0.008 + Math.random() * 0.01;
-      }
-      draw() {
-        this.x    += this.vx;
-        this.y    += this.vy;
-        this.pulse += this.pulseSpeed;
-        const pr = this.r + Math.sin(this.pulse) * (this.r * 0.12);
-        if (this.y + pr < -10) this.reset(false);
-        if (this.x < -pr) this.x = W + pr;
-        if (this.x > W + pr) this.x = -pr;
-        const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, pr);
-        g.addColorStop(0,   `hsla(${this.hue},75%,55%,${this.alpha})`);
-        g.addColorStop(0.4, `hsla(${this.hue},75%,45%,${this.alpha * 0.5})`);
-        g.addColorStop(1,   `hsla(${this.hue},75%,35%,0)`);
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, pr, 0, Math.PI * 2);
-        ctx.fillStyle = g;
-        ctx.fill();
-      }
-    }
-
-    /* ── STAR ── */
-    class Star {
-      constructor() { this.reset(true); }
-      reset(init) {
-        this.x     = Math.random() * W;
-        this.y     = init ? Math.random() * H : Math.random() * H;
-        this.r     = 0.3 + Math.random() * 1.4;
-        this.alpha = 0.2 + Math.random() * 0.7;
-        this.twinkleSpeed = 0.02 + Math.random() * 0.04;
-        this.twinkle = Math.random() * Math.PI * 2;
-        this.hue = Math.random() < 0.3 ? 38 : 210;
-      }
-      draw() {
-        this.twinkle += this.twinkleSpeed;
-        const a = this.alpha * (0.5 + 0.5 * Math.sin(this.twinkle));
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${this.hue},70%,80%,${a})`;
-        ctx.fill();
-      }
-    }
-
-    /* ── METEOR ── */
-    class Meteor {
-      constructor() { this.reset(); }
-      reset() {
-        this.x     = Math.random() * W * 1.5;
-        this.y     = -20;
-        this.len   = 80 + Math.random() * 120;
-        this.speed = 6 + Math.random() * 8;
-        this.angle = Math.PI / 4 + (Math.random() - 0.5) * 0.3;
-        this.alpha = 0;
-        this.life  = 0;
-        this.maxLife = 40 + Math.random() * 40;
-        this.active = false;
-        this.next  = 120 + Math.random() * 400;
-        this.timer = 0;
-      }
-      draw() {
-        this.timer++;
-        if (!this.active) {
-          if (this.timer > this.next) {
-            this.active = true;
-            this.x = Math.random() * W * 1.2;
-            this.y = -20;
-            this.life = 0;
-            this.alpha = 0;
-          }
-          return;
-        }
-        this.life++;
-        this.x += Math.cos(this.angle) * this.speed;
-        this.y += Math.sin(this.angle) * this.speed;
-        this.alpha = this.life < 8
-          ? this.life / 8
-          : 1 - (this.life - 8) / (this.maxLife - 8);
-        if (this.alpha <= 0 || this.y > H + 20) { this.reset(); return; }
-        const tx = this.x - Math.cos(this.angle) * this.len;
-        const ty = this.y - Math.sin(this.angle) * this.len;
-        const g  = ctx.createLinearGradient(tx, ty, this.x, this.y);
-        g.addColorStop(0, `rgba(255,255,255,0)`);
-        g.addColorStop(0.7, `rgba(126,200,244,${this.alpha * 0.5})`);
-        g.addColorStop(1,   `rgba(255,255,255,${this.alpha})`);
-        ctx.beginPath();
-        ctx.moveTo(tx, ty);
-        ctx.lineTo(this.x, this.y);
-        ctx.strokeStyle = g;
-        ctx.lineWidth   = 1.5;
-        ctx.stroke();
-        /* head glow */
-        const hg = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, 4);
-        hg.addColorStop(0, `rgba(255,255,255,${this.alpha})`);
-        hg.addColorStop(1, `rgba(126,200,244,0)`);
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = hg;
-        ctx.fill();
-      }
-    }
-
-    /* ── GRID ── */
-    class Grid {
-      constructor() { this.t = 0; }
-      draw() {
-        this.t += 0.003;
-        const sp = 55;
-        ctx.strokeStyle = `rgba(74,158,219,0.025)`;
-        ctx.lineWidth = 0.5;
-        const ox = (this.t * 8) % sp;
-        for (let x = -sp + ox; x < W + sp; x += sp) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-        }
-        const oy = (this.t * 5) % sp;
-        for (let y = -sp + oy; y < H + sp; y += sp) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-        }
-        /* glowing intersections */
-        ctx.fillStyle = `rgba(74,158,219,0.06)`;
-        for (let x = -sp + ox; x < W + sp; x += sp) {
-          for (let y = -sp + oy; y < H + sp; y += sp) {
-            ctx.beginPath();
-            ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
-    }
-
-    /* ── INIT ── */
-    const auroras  = [
-      new Aurora(210, H * 0.55, 80,  0.006, 0.12),
-      new Aurora(195, H * 0.65, 60,  0.009, 0.09),
-      new Aurora(220, H * 0.45, 100, 0.004, 0.07),
-      new Aurora(38,  H * 0.70, 50,  0.011, 0.05),
-    ];
-    const orbs     = Array.from({ length: 10 }, () => new Orb());
-    const stars    = Array.from({ length: 80 }, () => new Star());
-    const meteors  = Array.from({ length: 3  }, () => new Meteor());
-    const grid     = new Grid();
-
-    /* ── RENDER ── */
-    function render() {
-      /* deep space background */
-      ctx.fillStyle = '#080F1A';
-      ctx.fillRect(0, 0, W, H);
-
-      /* grid */
-      grid.draw();
-
-      /* stars */
-      stars.forEach(s => s.draw());
-
-      /* orbs */
-      orbs.forEach(o => o.draw());
-
-      /* auroras */
-      auroras.forEach(a => a.draw());
-
-      /* meteors */
-      meteors.forEach(m => m.draw());
-
-      /* centre vignette punch — keeps content readable */
-      const vig = ctx.createRadialGradient(W/2, H/2, H * 0.1, W/2, H/2, H * 0.9);
-      vig.addColorStop(0, 'rgba(8,15,26,0.15)');
-      vig.addColorStop(1, 'rgba(8,15,26,0.72)');
-      ctx.fillStyle = vig;
-      ctx.fillRect(0, 0, W, H);
-
-      requestAnimationFrame(render);
-    }
-
-    render();
-  })();
-  </script>
-
+  <!--@end-->
 </body>
 </html>

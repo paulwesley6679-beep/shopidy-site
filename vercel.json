@@ -1,3 +1,9 @@
 {
-  "version": 2
+  "version": 2,
+  "redirects": [
+    { "source": "/home.html", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/products.html", "destination": "/", "permanent": true },
+    { "source": "/products", "destination": "/", "permanent": true }
+  ]
 }
