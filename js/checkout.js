@@ -15,8 +15,15 @@
     'pinduoduo-personal':     { plan: 'Pinduoduo Private Class',     amount: 20000, tag: 'PDD' },
     'gadget-group':           { plan: 'Gadget Importation Group Class',   amount: 20000, tag: 'GADGET' },
     'gadget-personal':        { plan: 'Gadget Importation Private Class', amount: 50000, tag: 'GADGET' },
-    'procurement-commitment': { plan: 'Procurement Commitment Fee',  amount: 5000,  tag: 'PROC', service: true }
+    'procurement-commitment': { plan: 'Procurement Commitment Fee',  amount: 10000, tag: 'PROC', service: true },
+    'procurement-commitment-africa': { plan: 'Procurement Commitment Fee (other African countries)', amount: 10000, tag: 'PROC', service: true },
+    'hair-group':             { plan: 'Hair Importation Group Class',   amount: 25000, tag: 'HAIR' },
+    'hair-personal':          { plan: 'Hair Importation Private Class', amount: 60000, tag: 'HAIR' },
+    'shein-group':            { plan: 'SHEIN Bale and Bangladesh Group Class',   amount: 25000, tag: 'SHEIN' },
+    'shein-personal':         { plan: 'SHEIN Bale and Bangladesh Private Class', amount: 60000, tag: 'SHEIN' }
   };
+
+  function naira(n) { return '₦' + Number(n).toLocaleString('en-NG'); }
 
   function showError(el, msg) { if (el) { el.textContent = msg || DEFAULT_ERR; el.style.display = 'block'; } }
 
@@ -32,10 +39,10 @@
     var m = document.getElementById('legacy-success');
     if (m) m.remove();
     var text = item.service
-      ? 'Your ₦5,000 commitment fee is confirmed (Ref: ' + ref + '). Now send Idy your product links or pictures on WhatsApp to get started.'
+      ? 'Your ' + naira(item.amount) + ' commitment fee is confirmed (Ref: ' + ref + '). Now send Idy your product links or pictures on WhatsApp to get started.'
       : 'Your payment has been confirmed. Please message Idy on WhatsApp using the button below. She’ll confirm the next steps for accessing your class.';
     var msg = item.service
-      ? "Hi SHOPIDY! I just paid the ₦5,000 procurement commitment fee. My reference is " + ref + ". My phone is " + phone + ". I'm ready to send my product links/pictures."
+      ? "Hi SHOPIDY! I just paid the " + naira(item.amount) + " procurement commitment fee. My reference is " + ref + ". My phone is " + phone + ". I'm ready to send my product links/pictures."
       : "Hi SHOPIDY! I just paid for the " + item.plan + ". My reference is " + ref + ". Please confirm the next steps.";
     m = document.createElement('div');
     m.className = 'pay-modal is-open'; m.id = 'legacy-success';
